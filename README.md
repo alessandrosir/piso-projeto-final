@@ -43,7 +43,7 @@ piso-projeto-final/
 Primeiro, clone o repositório:
 
 ```bash
-git clone [https://github.com/alessandrosir/piso-projeto-final.git](https://github.com/alessandrosir/piso-projeto-final.git)
+git clone https://github.com/alessandrosir/piso-projeto-final.git
 cd piso-projeto-final
 ```
 A partir daqui, você pode escolher entre usar os binários já gerados ou compilar tudo do zero.
@@ -101,11 +101,10 @@ Ao final, os arquivos gerados estarão em:
 cd output/images/
 ```
 ## Alterando Configurações (menuconfig e savedefconfig)
-Se precisar ajustar pacotes ou opções do Buildroot durante os testes:
+Se precisar ajustar pacotes ou opções do Buildroot, U-Boot, Kernel ou Busybox:
 
-Abra o menu de configuração (dentro de ```buildroot/```):
-
-
+> [!WARNING]
+> Abra o menu de configuração (dentro de ```buildroot/```):
 
 || Acessar menuconfig|Salvar no dir externo|
 | ------------- |-------------|-------------|
@@ -113,3 +112,9 @@ Abra o menu de configuração (dentro de ```buildroot/```):
 |U-Boot|```make uboot-menuconfig```|```make uboot-update-defconfig```|
 |Kernel|```make linux-menuconfig```|```make linux-update-defconfig```|
 |Busybox|```make busybox-menuconfig```| |
+
+Após salvar a configuração com update-defconfig, o arquivo de configuração estará salvo no diretório ```../mcxi_configs```, agora compile
+
+```Bash
+make
+```
