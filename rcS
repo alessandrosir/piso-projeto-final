@@ -1,0 +1,55 @@
+#!/bin/sh
+#
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+
+PROFILE=/root/boot-profile.log
+
+# Registar inicio do arranque dos serviços
+echo "==================================" >> "$PROFILE"
+echo "BOOT PROFILE - $(date)" >> "$PROFILE"
+echo "==================================" >> "$PROFILE"
+
+awk '{print "RC_START: " $1 " seconds"}' /proc/uptime >> "$PROFILE"
+
+for i in /etc/init.d/S??*; do
+
+    # Ignore dangling symlinks
+    [ ! -f "$i" ] && continue
+
+    NAME=$(basename "$i")
+
+    START=$(cut -d ' ' -f1 /proc/uptime)
+
+    echo "[START] $NAME - $START s" >> "$PROFILE"
+
+    case "$i" in
+        *.sh)
+            (
+                trap - INT QUIT TSTP
+                set start
+                . "$i"
+            )
+            RESULT=$?
+            ;;
+        *)
+            "$i" start
+            RESULT=$?
+            ;;
+    esac
+
+    END=$(cut -d ' ' -f1 /proc/uptime)
+
+    DURATION=$(awk -v s="$START" -v e="$END" 'BEGIN {printf "%.2f", e-s}')
+
+    echo "[END]   $NAME - $END s - Duration: $DURATION s - Exit: $RESULT" >> "$PROFILE"
+
+done
+
+END_BOOT=$(cut -d ' ' -f1 /proc/uptime)
+
+echo "==================================" >> "$PROFILE"
+echo "BOOT_END: $END_BOOT seconds" >> "$PROFILE"
+echo "BOOT PROFILE COMPLETED" >> "$PROFILE"
+echo "==================================" >> "$PROFILE"
