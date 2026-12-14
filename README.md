@@ -106,14 +106,14 @@ Se precisar ajustar pacotes ou opções do Buildroot, U-Boot, Kernel ou Busybox:
 > [!WARNING]
 > Abra o menu de configuração (dentro de ```buildroot/```):
 
-|| Acessar menuconfig|Salvar no dir externo|
+|| Acessar menuconfig | Salvar no dir externo|
 | ------------- |-------------|-------------|
 |Buildroot|```make menuconfig```|```make update-defconfig```|
 |U-Boot|```make uboot-menuconfig```|```make uboot-update-defconfig```|
 |Kernel|```make linux-menuconfig```|```make linux-update-defconfig```|
 |Busybox|```make busybox-menuconfig```| |
 
-Após salvar a configuração com update-defconfig, o arquivo de configuração estará salvo no diretório ```../mcxi_configs```, agora compile
+Após salvar a configuração com update-defconfig, o arquivo de configuração estará salvo no diretório ```../mcxi_configs```, agora compile:
 
 ```Bash
 make
